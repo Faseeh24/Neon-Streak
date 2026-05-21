@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Streak | Habit Tracker</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb red"></div>
+        <div class="glow-orb blue"></div>
+    </div>
+
+    <div class="app-container glass-panel">
+        <header class="app-header">
+            <div class="header-branding">
+                <h1>Neon Streak</h1>
+                <p>Track. Glow. Repeat.</p>
+            </div>
+            
+            <div class="week-controls">
+                <button id="prev-week" class="btn icon-btn" aria-label="Previous Week">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="week-display">
+                    <span id="week-label">This Week</span>
+                    <button id="today-btn" class="btn btn-outline small" style="display: none;">Back to This Week</button>
+                </div>
+                <button id="next-week" class="btn icon-btn" aria-label="Next Week">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <div id="loading" class="loading-state">
+            <div class="spinner"></div>
+        </div>
+
+        <div id="empty-state" class="empty-state" style="display: none;">
+            <div class="empty-icon">
+                <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h2>No habits yet.</h2>
+            <p>Start small. What is one thing you want to do every day?</p>
+            <div class="add-habit-inline empty-add">
+                <input type="text" id="first-habit-input" placeholder="e.g. Read 30 min" autocomplete="off">
+                <button id="add-first-habit-btn" class="btn btn-primary">Spark Habit</button>
+            </div>
+        </div>
+
+        <div id="tracker-content" class="tracker-content" style="display: none;">
+            <div class="grid-header">
+                <div class="habit-column-header">Habits</div>
+                <div class="days-column-header" id="days-header-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+            
+            <div class="grid-body" id="habit-grid">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="add-habit-bar">
+                <input type="text" id="new-habit-input" placeholder="+ Add a new habit..." autocomplete="off">
+            </div>
+        </div>
+    </div>
+
+    <!-- Rename/Delete Modal -->
+    <div id="habit-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Edit Habit</h3>
+                <button id="close-modal" class="icon-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="modal-habit-id">
+                <label>Habit Name</label>
+                <input type="text" id="modal-habit-name" class="full-width">
+            </div>
+            <div class="modal-footer">
+                <button id="delete-habit-btn" class="btn btn-danger">Delete</button>
+                <div class="spacer"></div>
+                <button id="save-habit-btn" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

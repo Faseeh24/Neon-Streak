@@ -1,0 +1,81 @@
+# ==========================================
+# Python & Flask Environment
+# ==========================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual Environments (Crucial to exclude)
+.venv/
+venv/
+ENV/
+env/
+Active.activate
+deactivate.bat
+
+# Flask local environment configuration
+.env
+.flaskenv
+
+# Instance folder (Flask uses this for local/sensitive app configuration)
+instance/
+
+# ==========================================
+# Project Dependencies & Packaging
+# ==========================================
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ==========================================
+# Databases & File Storage
+# ==========================================
+# Exclude local SQLite databases (very common in local Flask development)
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads directory (if your app accepts file uploads, don't track them)
+app/static/uploads/
+dist/uploads/
+
+# ==========================================
+# Operating System & IDE Garbage
+# ==========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Ehthumbs.db
+Desktop.ini
+
+# IDEs (VS Code, PyCharm)
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
